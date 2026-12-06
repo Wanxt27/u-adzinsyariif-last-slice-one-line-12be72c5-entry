@@ -50,5 +50,11 @@ if (text.length < 1 || text.length > 140) {
 if (text.trim().length === 0) {
   throw new Error("entry text is only whitespace");
 }
+if (text.trim().includes("\n") || text.trim().includes("\r")) {
+  throw new Error("entry text must be a single line");
+}
+if (!text.endsWith("\n") || text.endsWith("\n\n")) {
+  throw new Error("entry text must end with exactly one trailing newline");
+}
 
 console.log(`wrote ${outPath} (${back.length} bytes, sha256 ${EXPECTED_SHA256.slice(0, 12)}...)`);

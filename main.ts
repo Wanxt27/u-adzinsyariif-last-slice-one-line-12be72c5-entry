@@ -22,6 +22,7 @@ const LINE =
   "They argued about my pineapple for twenty minutes, then closed the lid on me — I'm not dinner, I'm the verdict nobody wanted to eat.";
 
 const EXPECTED_BYTES = 135;
+const EXPECTED_CHARS = 132;
 const EXPECTED_SHA256 =
   "2f3f63aaee60ad05c1af61cdda6dcdd53300c12a76c8148739ca8ab10669898e";
 
@@ -44,6 +45,13 @@ if (createHash("sha256").update(back).digest("hex") !== EXPECTED_SHA256) {
   throw new Error("entry.txt sha256 mismatch");
 }
 const text = back.toString("utf8");
+const line = text.slice(0, -1);
+if (line.length !== EXPECTED_CHARS) {
+  throw new Error(`entry line is ${line.length} chars, expected ${EXPECTED_CHARS}`);
+}
+if (line !== line.trim()) {
+  throw new Error("entry line has leading or trailing whitespace");
+}
 if (text.length < 1 || text.length > 140) {
   throw new Error(`entry text is ${text.length} chars, outside the 1-140 gate`);
 }
